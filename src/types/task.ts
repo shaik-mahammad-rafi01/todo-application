@@ -1,4 +1,4 @@
-export interface task {
+export interface Task {
     taskName : string,
     description : string,
     status : string,

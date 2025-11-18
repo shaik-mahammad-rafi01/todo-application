@@ -5,10 +5,10 @@ import { Modal } from 'react-native';
 import { ModalStyles } from './ModalStyles';
 import { Dropdown } from 'react-native-element-dropdown';
 import DatePicker from 'react-native-date-picker';
-import { task } from '../../types/task';
+import { Task } from '../../types/task';
 type ModalProps = {
   onClose: () => void;
-  onAddTask: (task: task) => void;
+  onAddTask: (task: Task) => void;
 };
 const Status = [
   { label: 'Pending', value: 'Pending' },
@@ -35,7 +35,7 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
       Alert.alert('fill all fields');
       return;
     }
-    const newTask: task = {
+    const newTask: Task = {
       taskName,
       description,
       status,

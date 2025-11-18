@@ -4,11 +4,11 @@ import { TodoScreenStyles } from './TodoScreenStyles';
 import CustomButton from '../components/CustomButton/CustomButton';
 import { ScrollView } from 'react-native';
 import { HandleModal } from '../components/Modal/Modal';
-import { task } from '../types/task';
+import { Task } from '../types/task';
 
 const TodoScreen = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [tasks, setTasks] = useState<task[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
 
   return (
     <ScrollView>
