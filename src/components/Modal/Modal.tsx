@@ -1,0 +1,105 @@
+import React, { useState } from 'react';
+import { Alert, Text, View } from 'react-native';
+import { TextInput } from 'react-native';
+import { Modal } from 'react-native';
+import { ModalStyles } from './ModalStyles';
+import { Dropdown } from 'react-native-element-dropdown';
+import DatePicker from 'react-native-date-picker';
+import { task } from '../../types/task';
+type ModalProps = {
+  onClose: () => void;
+  onAddTask: (task: task) => void;
+};
+const Status = [
+  { label: 'Pending', value: 'Pending' },
+  { label: 'in progress', value: 'in Progress' },
+  { label: 'completed', value: 'Completed' },
+];
+
+const Priorities = [
+  { label: 'Low', value: 'Low' },
+  { label: 'Medium', value: 'Medium' },
+  { label: 'High', value: 'High' },
+];
+
+export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
+  const [taskName, setTaskName] = useState('');
+  const [description, setDescription] = useState<string>('');
+  const [status, setStatus] = useState<string>('');
+  const [priority, setPriority] = useState<string>('');
+  const [deadline, setDeadline] = useState(new Date());
+  const [openDatePicker, setOpenDatePicker] = useState(false);
+
+  const handleFormInputs = () => {
+    if (!taskName || !description || !priority || !status) {
+      Alert.alert('fill all fields');
+      return;
+    }
+    const newTask: task = {
+      taskName,
+      description,
+      status,
+      priority,
+      deadline,
+    };
+    onAddTask(newTask);
+    onClose();
+  };
+
+  return (
+    <Modal animationType="slide">
+      <View style={ModalStyles.container}>
+        <Text>Add Task</Text>
+        <Text>Task Name :</Text>
+        <TextInput
+          style={ModalStyles.inputs}
+          placeholder="Enter the item name "
+          value={taskName}
+          onChangeText={setTaskName}
+        />
+        <Text>Description:</Text>
+        <TextInput
+          style={ModalStyles.inputs}
+          placeholder="enter the price"
+          value={description}
+          onChangeText={setDescription}
+        />
+        <Text>Status :</Text>
+        <Dropdown
+          placeholder="select status"
+          data={Status}
+          value={status}
+          onChange={item => setStatus(item.value)}
+          labelField="label"
+          valueField="value"
+        />
+
+        <Text>Priority : </Text>
+        <Dropdown
+          placeholder="select priority"
+          data={Priorities}
+          value={priority}
+          onChange={item => setPriority(item.value)}
+          labelField="label"
+          valueField="value"
+        />
+        <TextInput
+          value={deadline.toDateString()}
+          editable={false}
+          onPressIn={() => setOpenDatePicker(true)}
+        />
+        <DatePicker
+          modal
+          open={openDatePicker}
+          date={deadline}
+          onConfirm={date => {
+            setOpenDatePicker(false);
+            setDeadline(date);
+          }}
+          onCancel={() => setOpenDatePicker(false)}
+        />
+      </View>
+    </Modal>
+  );
+};
+
