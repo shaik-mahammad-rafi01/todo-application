@@ -5,6 +5,7 @@ import CustomButton from '../components/CustomButton/CustomButton';
 import { ScrollView } from 'react-native';
 import { HandleModal } from '../components/Modal/Modal';
 import { Task } from '../types/task';
+import TaskCard from '../components/TaskCard/TaskCard';
 
 const TodoScreen = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
@@ -16,13 +17,7 @@ const TodoScreen = () => {
         <Text>To-Do Application</Text>
         <View style={TodoScreenStyles.itemsContainer}>
           {tasks.map(task => (
-            <View style={TodoScreenStyles.cardContainer}>
-              <Text>{task.taskName}</Text>
-              <Text>{task.description}</Text>
-              <Text>Status:{task.status}</Text>
-              <Text>Priority:{task.priority}</Text>
-              <Text>Deadline:{task.deadline.toDateString()}</Text>
-            </View>
+            <TaskCard task={task}/>
           ))}
         </View>
         <View style={TodoScreenStyles.buttonContainer}>
