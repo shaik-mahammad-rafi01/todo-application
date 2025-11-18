@@ -6,7 +6,6 @@ export const TodoScreenStyles = StyleSheet.create({
         flexDirection: 'column',
         justifyContent: "space-between",
         alignItems: 'center',
-        width: "90%"
     },
     itemsContainer: {
         display: 'flex',

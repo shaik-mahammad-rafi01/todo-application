@@ -8,11 +8,11 @@ interface TaskCardProps {
 const TaskCard = ({ task }: TaskCardProps) => {
   return (
     <View style={TaskCardStyles.cardContainer}>
-      <Text>Task : {task.taskName}</Text>
-      <Text>Description : {task.description}</Text>
-      <Text>Status:{task.status}</Text>
-      <Text>Priority:{task.priority}</Text>
-      <Text>Deadline:{task.deadline.toDateString()}</Text>
+      <Text style={TaskCardStyles.labels}>Task : {task.taskName}</Text>
+      <Text style={TaskCardStyles.labels}>Description : {task.description}</Text>
+      <Text style={TaskCardStyles.labels}>Status:{task.status}</Text>
+      <Text style={TaskCardStyles.labels}>Priority:{task.priority}</Text>
+      <Text style={TaskCardStyles.labels}>Deadline:{task.deadline.toDateString()}</Text>
     </View>
   );
 };

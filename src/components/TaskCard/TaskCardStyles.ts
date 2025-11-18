@@ -5,6 +5,10 @@ export const TaskCardStyles = StyleSheet.create({
         padding: 10,
         margin: 10,
         borderWidth: 1,
-        borderRadius: 10
+        borderRadius: 9
+    },
+    labels:{
+        fontWeight:'500',
+        
     }
 })
