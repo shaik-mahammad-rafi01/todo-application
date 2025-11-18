@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native";
 
 export const CustomButtonStyles = StyleSheet.create({
     button: {
-        backgroundColor: 'blue',
+        backgroundColor: 'rgb(245, 150, 115)',
         padding: 18,
         height: 50,
         width: 50,

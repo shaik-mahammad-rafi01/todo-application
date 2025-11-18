@@ -3,14 +3,12 @@ import { StyleSheet } from "react-native";
 export const ModalStyles = StyleSheet.create({
     container: {
         display: 'flex',
-        marginTop: 200,
-        marginLeft: 80,
+        margin:'auto',
         fontSize: 20,
-        backgroundColor: '#f8f8f8ff',
         padding: 40,
         borderRadius: 10,
         gap: 10,
-        width: 250,
+        width: '80%',
         borderWidth: 1
     },
     modalHeader: {
