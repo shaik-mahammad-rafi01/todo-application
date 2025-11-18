@@ -18,10 +18,5 @@ export const TodoScreenStyles = StyleSheet.create({
         display: 'flex',
         marginLeft: 260
     },
-    cardContainer:{
-        padding:5,
-        margin:10,
-        borderWidth:1,
-        borderRadius:10
-    }
+
 })
