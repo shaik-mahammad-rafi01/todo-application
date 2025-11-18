@@ -16,12 +16,12 @@ const TodoScreen = () => {
         <Text>To-Do Application</Text>
         <View style={TodoScreenStyles.itemsContainer}>
           {tasks.map(task => (
-            <View>
+            <View style={TodoScreenStyles.cardContainer}>
               <Text>{task.taskName}</Text>
               <Text>{task.description}</Text>
               <Text>Status:{task.status}</Text>
               <Text>Priority:{task.priority}</Text>
-              <Text>Deadline:{task.deadline.toString()}</Text>
+              <Text>Deadline:{task.deadline.toDateString()}</Text>
             </View>
           ))}
         </View>
