@@ -12,7 +12,7 @@ const TaskCard = ({ task }: TaskCardProps) => {
       <Text style={TaskCardStyles.labels}>Description : {task.description}</Text>
       <Text style={TaskCardStyles.labels}>Status:{task.status}</Text>
       <Text style={TaskCardStyles.labels}>Priority:{task.priority}</Text>
-      <Text style={TaskCardStyles.labels}>Deadline:{task.deadline.toDateString()}</Text>
+      <Text style={TaskCardStyles.labels}>Deadline:{task.deadline.toString()}</Text>
     </View>
   );
 };
