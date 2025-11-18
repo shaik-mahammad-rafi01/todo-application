@@ -1,19 +1,41 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { TodoScreenStyles } from './TodoScreenStyles';
-import CustomButton from '../components/CustomButton';
+import CustomButton from '../components/CustomButton/CustomButton';
 import { ScrollView } from 'react-native';
+import { HandleModal } from '../components/Modal/Modal';
+import { task } from '../types/task';
+
 const TodoScreen = () => {
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [tasks, setTasks] = useState<task[]>([]);
+
   return (
     <ScrollView>
       <View style={TodoScreenStyles.mainContainer}>
         <Text>To-Do Application</Text>
         <View style={TodoScreenStyles.itemsContainer}>
-          <Text>This is items display container</Text>
+          {tasks.map(task => (
+            <View>
+              <Text>{task.taskName}</Text>
+              <Text>{task.description}</Text>
+              <Text>Status:{task.status}</Text>
+              <Text>Priority:{task.priority}</Text>
+              <Text>Deadline:{task.deadline.toString()}</Text>
+            </View>
+          ))}
         </View>
         <View style={TodoScreenStyles.buttonContainer}>
-          <CustomButton title={'+'} />
+          <CustomButton title={'+'} onPress={() => setIsModalOpen(true)} />
         </View>
+        {isModalOpen && (
+          <View>
+            <HandleModal
+              onClose={() => setIsModalOpen(false)}
+              onAddTask={task => setTasks(prev => [...prev, task])}
+            />
+          </View>
+        )}
       </View>
     </ScrollView>
   );
