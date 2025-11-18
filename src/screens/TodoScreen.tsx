@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { TodoScreenStyles } from './TodoScreenStyles';
 import CustomButton from '../components/CustomButton/CustomButton';
 import { ScrollView } from 'react-native';
@@ -14,9 +14,17 @@ const TodoScreen = () => {
   return (
     <ScrollView>
       <View style={TodoScreenStyles.mainContainer}>
-        <Text>To-Do Application</Text>
+        <Text style={TodoScreenStyles.appName}>ToDo Application</Text>
         <View style={TodoScreenStyles.itemsContainer}>
-          {tasks.map(task => (
+
+          {tasks.length <= 0 ?
+            <View>
+                <Text style={TodoScreenStyles.descriptionText}>No Tasks Added yet.</Text>
+                <Image source={{uri :"https://d12y7sg0iam4lc.cloudfront.net/s/img/marketing/top-todo-app/to-do-list.png"}} style={TodoScreenStyles.image}/>
+                <Text style={TodoScreenStyles.descriptionText}>Add Your daily tasks which are you did'nt remember</Text>
+            </View>
+          :
+          tasks.map(task => (
             <TaskCard task={task}/>
           ))}
         </View>
