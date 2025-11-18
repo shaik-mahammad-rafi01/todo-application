@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 
 export const ModalStyles = StyleSheet.create({
-        container: {
+    container: {
         display: 'flex',
         marginTop: 200,
         marginLeft: 80,
@@ -13,23 +13,23 @@ export const ModalStyles = StyleSheet.create({
         width: 250,
         borderWidth: 1
     },
-        modalHeader: {
+    modalHeader: {
         fontSize: 20,
         fontStyle: 'italic',
         fontWeight: '500',
         color: '#fff'
     },
-        inputs: {
+    inputs: {
         borderWidth: 1,
         padding: 8,
         borderRadius: 8
     },
-        modalBtnContainer: {
+    modalBtnContainer: {
         display: 'flex',
         flexDirection: 'row',
         gap: 60
     },
-        modalAddBtn: {
+    modalAddBtn: {
         borderWidth: 1,
         width: 60,
         padding: 5,
@@ -43,4 +43,12 @@ export const ModalStyles = StyleSheet.create({
         textAlign: 'center',
         borderRadius: 8,
     },
+    modalHeading: {
+        fontWeight: '700',
+        fontSize: 18
+    },
+    ModalLabels: {
+        fontWeight: '600',
+        fontSize:14
+    }
 })

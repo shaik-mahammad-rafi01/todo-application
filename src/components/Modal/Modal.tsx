@@ -49,22 +49,22 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
   return (
     <Modal animationType="slide">
       <View style={ModalStyles.container}>
-        <Text>Add Task</Text>
-        <Text>Task Name :</Text>
+        <Text style={ModalStyles.modalHeading}>Add Task</Text>
+        <Text style={ModalStyles.ModalLabels}>Task Name :</Text>
         <TextInput
           style={ModalStyles.inputs}
           placeholder="Enter the item name "
           value={taskName}
           onChangeText={setTaskName}
         />
-        <Text>Description:</Text>
+        <Text style={ModalStyles.ModalLabels}>Description:</Text>
         <TextInput
           style={ModalStyles.inputs}
           placeholder="enter the price"
           value={description}
           onChangeText={setDescription}
         />
-        <Text>Status :</Text>
+        <Text style={ModalStyles.ModalLabels}>Status :</Text>
         <Dropdown
           placeholder="select status"
           data={Status}
@@ -74,7 +74,7 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
           valueField="value"
         />
 
-        <Text>Priority : </Text>
+        <Text style={ModalStyles.ModalLabels}>Priority : </Text>
         <Dropdown
           placeholder="select priority"
           data={Priorities}
