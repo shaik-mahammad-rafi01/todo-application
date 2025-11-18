@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Alert, Pressable, Text, View } from 'react-native';
 import { TextInput } from 'react-native';
 import { Modal } from 'react-native';
 import { ModalStyles } from './ModalStyles';
@@ -98,8 +98,15 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
           }}
           onCancel={() => setOpenDatePicker(false)}
         />
+        <View style={ModalStyles.modalBtnContainer}>
+          <Pressable onPress={handleFormInputs}>
+            <Text style={ModalStyles.modalAddBtn}>Add</Text>
+          </Pressable>
+          <Pressable onPress={onClose}>
+            <Text style={ModalStyles.modalRevoveBtn}>Cancel</Text>
+          </Pressable>
+        </View>
       </View>
     </Modal>
   );
 };
-
