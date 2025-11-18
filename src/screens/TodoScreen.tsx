@@ -20,7 +20,7 @@ const TodoScreen = () => {
           {tasks.length <= 0 ?
             <View>
                 <Text style={TodoScreenStyles.descriptionText}>No Tasks Added yet.</Text>
-                <Image source={{uri :"https://d12y7sg0iam4lc.cloudfront.net/s/img/marketing/top-todo-app/to-do-list.png"}} style={TodoScreenStyles.image}/>
+                <Image style={TodoScreenStyles.image} source={require("../asserts/to-do-list.png")} />
                 <Text style={TodoScreenStyles.descriptionText}>Add Your daily tasks which are you did'nt remember</Text>
             </View>
           :
@@ -32,7 +32,7 @@ const TodoScreen = () => {
           <CustomButton title={'+'} onPress={() => setIsModalOpen(true)} />
         </View>
         {isModalOpen && (
-          <View>
+          <View>c
             <HandleModal
               onClose={() => setIsModalOpen(false)}
               onAddTask={task => setTasks(prev => [...prev, task])}
