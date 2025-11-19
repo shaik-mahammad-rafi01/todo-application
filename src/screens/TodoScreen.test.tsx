@@ -15,4 +15,13 @@ describe('TodoScreen test cases', () => {
     const modalText = screen.getByText('Add Task');
     expect(modalText).toBeTruthy();
   });
+  test("It should close the model when click on cancel button" , ()=>{
+     render(<TodoScreen />);
+    const plusButton = screen.getByText('+');
+    fireEvent.press(plusButton);
+    const cancelButton  = screen.getByText("Cancel");
+    fireEvent.press(cancelButton);
+    const text = screen.getByText("ToDo Application");
+    expect(text).toBeTruthy();
+  })
 });
