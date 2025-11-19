@@ -30,7 +30,7 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
   const [deadline, setDeadline] = useState(new Date());
   const [openDatePicker, setOpenDatePicker] = useState(false);
 
-  const handleFormInputs = () => {
+  const handleFormInputs = async () => {
     if (!taskName || !description || !priority || !status) {
       Alert.alert('fill all fields');
       return;
@@ -42,6 +42,12 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
       priority,
       deadline,
     };
+    await fetch('http://localhost:3005/task', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newTask),
+    });
+
     onAddTask(newTask);
     onClose();
   };
