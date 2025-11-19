@@ -4,30 +4,26 @@ export const TodoScreenStyles = StyleSheet.create({
     mainContainer: {
         flex: 1,
         flexDirection: 'column',
-        justifyContent: "space-between",
         alignItems: 'center',
+        paddingBottom: 50
     },
     itemsContainer: {
-        display: 'flex',
         width: "90%",
-        height: 680,
         padding: 10,
-        
-
     },
     buttonContainer: {
-        display: 'flex',
-        marginLeft: 260
+        alignSelf: 'flex-end',
+        marginRight: 50,
     },
-    image:{
-        height:300,
-        width:300,
-        resizeMode:'cover'
+    image: {
+        height: 300,
+        width: 300,
+        resizeMode: 'cover'
     },
-    descriptionText:{
-        fontFamily:'Chalkboard SE'
+    descriptionText: {
+        fontFamily: 'Chalkboard SE'
     },
-    appName:{
-        fontSize:20
+    appName: {
+        fontSize: 20
     }
 })
