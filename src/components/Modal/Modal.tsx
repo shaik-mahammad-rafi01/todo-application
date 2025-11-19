@@ -42,14 +42,18 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
       priority,
       deadline,
     };
-    await fetch('http://localhost:3005/task', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newTask),
-    });
+    try {
+      await fetch('http://localhost:3005/task', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newTask),
+      });
 
-    onAddTask(newTask);
-    onClose();
+      onAddTask(newTask);
+      onClose();
+    } catch {
+      console.log('failed to fetch tasks');
+    }
   };
 
   return (
@@ -59,14 +63,14 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
         <Text style={ModalStyles.ModalLabels}>Task Name :</Text>
         <TextInput
           style={ModalStyles.inputs}
-          placeholder="Enter the item name "
+          placeholder="Enter task name "
           value={taskName}
           onChangeText={setTaskName}
         />
         <Text style={ModalStyles.ModalLabels}>Description:</Text>
         <TextInput
           style={ModalStyles.inputs}
-          placeholder="enter the price"
+          placeholder="Enter task description"
           value={description}
           onChangeText={setDescription}
         />
