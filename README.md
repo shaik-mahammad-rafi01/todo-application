@@ -11,7 +11,8 @@ This is an React-native To-Do Management application where user can adds thier d
 - [Author](#author)
 
 ### Features 
-
+- Add Task 
+- Dislpay All Tasks
 ### Technologies Used
 - Nodejs
 - React-Native
