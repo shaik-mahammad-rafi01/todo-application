@@ -12,7 +12,7 @@ const TodoScreen = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
 
   const getAllTasks = async () => {
-    const response = await fetch('http://192.168.0.147:3005/task');
+    const response = await fetch('http://192.168.1.143:3005/task');
     const allTasks = await response.json();
     setTasks(allTasks);
   };
@@ -47,12 +47,10 @@ const TodoScreen = () => {
           <CustomButton title={'+'} onPress={() => setIsModalOpen(true)} />
         </View>
         {isModalOpen && (
-          <View>
             <HandleModal
               onClose={() => setIsModalOpen(false)}
               onAddTask={task => setTasks(prev => [...prev, task])}
             />
-          </View>
         )}
       </View>
     </ScrollView>
