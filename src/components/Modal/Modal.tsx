@@ -42,22 +42,19 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
       priority,
       deadline,
     };
-    try {
-      await fetch('http://192.168.0.147:3005/task', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newTask),
-      });
 
-      onAddTask(newTask);
-      onClose();
-    } catch {
-      console.log('failed to fetch tasks');
-    }
+    await fetch('http://192.168.1.143:3005/task', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newTask),
+    });
+
+    onAddTask(newTask);
+    onClose();
   };
 
   return (
-    <Modal animationType="slide">
+    <Modal animationType="slide" onRequestClose={onClose}>
       <View style={ModalStyles.container}>
         <Text style={ModalStyles.modalHeading}>Add Task</Text>
         <Text style={ModalStyles.ModalLabels}>Task Name :</Text>
@@ -93,12 +90,14 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
           labelField="label"
           valueField="value"
         />
-        <TextInput
-          placeholder='Select date'
-          value={deadline.toDateString()}
-          editable={false}
-          onPressIn={() => setOpenDatePicker(true)}
-        />
+        <Text style={ModalStyles.ModalLabels}>Deadline:</Text>
+        <Pressable
+          style={ModalStyles.inputs}
+          onPress={() => setOpenDatePicker(true)}
+        >
+        <Text>{deadline.toDateString()}</Text>
+        </Pressable>
+
         <DatePicker
           modal
           open={openDatePicker}
