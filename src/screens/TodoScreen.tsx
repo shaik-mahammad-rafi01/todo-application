@@ -12,7 +12,7 @@ const TodoScreen = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
 
   const getAllTasks = async () => {
-    const response = await fetch('http://localhost:3005/task');
+    const response = await fetch('http://192.168.0.147:3005/task');
     const allTasks = await response.json();
     setTasks(allTasks);
   };

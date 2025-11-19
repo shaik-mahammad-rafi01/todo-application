@@ -43,7 +43,7 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
       deadline,
     };
     try {
-      await fetch('http://localhost:3005/task', {
+      await fetch('http://192.168.0.147:3005/task', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newTask),
@@ -94,6 +94,7 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
           valueField="value"
         />
         <TextInput
+          placeholder='Select date'
           value={deadline.toDateString()}
           editable={false}
           onPressIn={() => setOpenDatePicker(true)}
