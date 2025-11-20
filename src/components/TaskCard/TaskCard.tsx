@@ -1,17 +1,13 @@
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable,  Text, View } from 'react-native';
 import { TaskCardStyles } from './TaskCardStyles';
+import { Task } from '../../types/task';
 
 interface TaskCardProps {
-  task: {
-    taskName: string;
-    description: string;
-    status: string;
-    priority: string;
-    deadline: Date;
-  };
+  task:Task ;
+  removeTask: (taskId: string, ) => void; 
 }
-const TaskCard = ({ task }: TaskCardProps) => {
+const TaskCard = ({ task , removeTask}: TaskCardProps) => {
   return (
     <View style={TaskCardStyles.cardContainer}>
       <View>
@@ -26,7 +22,7 @@ const TaskCard = ({ task }: TaskCardProps) => {
         </Text>
       </View>
       <View style={TaskCardStyles.buttonsContainer}>
-        <Pressable style={TaskCardStyles.Removebutton}>
+        <Pressable style={TaskCardStyles.Removebutton} onPress={() => removeTask(task.id!)}>
           <Text>Remove</Text>
         </Pressable>
       </View>

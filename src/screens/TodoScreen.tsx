@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Image, Text, View } from 'react-native';
+import { Alert, Image, Text, View } from 'react-native';
 import { TodoScreenStyles } from './TodoScreenStyles';
 import CustomButton from '../components/CustomButton/CustomButton';
 import { ScrollView } from 'react-native';
@@ -21,6 +21,20 @@ const TodoScreen = () => {
     getAllTasks();
   }, []);
 
+  const removeTask = async(taskId : string)=>{
+    const response = await fetch(`http://192.168.1.143:3005/task/${taskId}`,{
+      method: "DELETE", 
+      headers: {'Content-Type': 'application/json'}
+    })
+
+    if(response.ok){
+      setTasks((previousTasks)=> previousTasks.filter((task)=>task.id !== taskId));
+    }
+    else{
+      Alert.alert("Failed to delete task")
+    }
+  }
+
   return (
     <ScrollView>
       <View style={TodoScreenStyles.mainContainer}>
@@ -40,7 +54,7 @@ const TodoScreen = () => {
               </Text>
             </View>
           ) : (
-            tasks.map(task => <TaskCard task={task} />)
+            tasks.map(task => <TaskCard task={task} key={task.id} removeTask={removeTask}/>)
           )}
         </View>
         <View style={TodoScreenStyles.buttonContainer}>
