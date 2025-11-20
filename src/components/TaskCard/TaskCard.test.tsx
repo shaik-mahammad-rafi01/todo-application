@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import TaskCard from './TaskCard';
 
 describe('Tesk cases to TaskCard component', () => {
+  const removeTask = jest.fn();
   const task = {
     id:"",
     taskName: 'salaar',
@@ -14,5 +15,14 @@ describe('Tesk cases to TaskCard component', () => {
     render(<TaskCard task={task} removeTask={()=>{}}/>);
     const taskName = screen.getByText(`Task : ${task.taskName}`);
     expect(taskName).toBeTruthy();
+  });
+
+    test('It should delete task by clicking on remove button', () => {
+    render(<TaskCard task={task} removeTask={ removeTask}/>);
+    const taskName = screen.getByText(`Task : ${task.taskName}`);
+    expect(taskName).toBeTruthy();
+     const removeButton = screen.getByText("Remove")
+     fireEvent.press(removeButton);
+     expect(removeTask).toHaveBeenCalledTimes(1)
   });
 });
