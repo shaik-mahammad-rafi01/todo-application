@@ -3,6 +3,7 @@ import TaskCard from './TaskCard';
 
 describe('Tesk cases to TaskCard component', () => {
   const task = {
+    id:"",
     taskName: 'salaar',
     description: 'watching movie',
     status: 'pending',
@@ -10,7 +11,7 @@ describe('Tesk cases to TaskCard component', () => {
     deadline: new Date('2025-11-21'),
   };
   test('It should render the TaskCard with give Task details', () => {
-    render(<TaskCard task={task} />);
+    render(<TaskCard task={task} removeTask={()=>{}}/>);
     const taskName = screen.getByText(`Task : ${task.taskName}`);
     expect(taskName).toBeTruthy();
   });
