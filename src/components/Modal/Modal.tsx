@@ -43,13 +43,13 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
       deadline,
     };
 
-    await fetch('http://192.168.1.143:3005/task', {
+    const response = await fetch('http://192.168.1.143:3005/task', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newTask),
     });
-
-    onAddTask(newTask);
+    const savedTask: Task = await response.json();
+    onAddTask(savedTask);
     onClose();
   };
 
@@ -95,7 +95,7 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
           style={ModalStyles.inputs}
           onPress={() => setOpenDatePicker(true)}
         >
-        <Text>{deadline.toDateString()}</Text>
+          <Text>{deadline.toDateString()}</Text>
         </Pressable>
 
         <DatePicker
