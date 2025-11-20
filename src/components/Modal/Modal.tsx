@@ -43,7 +43,7 @@ export const HandleModal = ({ onClose, onAddTask }: ModalProps) => {
       deadline,
     };
 
-    const response = await fetch('http://192.168.1.143:3005/task', {
+    const response = await fetch('https://todo-application-backend-vnzs.onrender.com/task', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newTask),

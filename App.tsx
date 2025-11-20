@@ -6,7 +6,7 @@ import TodoScreen from './src/screens/TodoScreen';
 const App = () => {
   return (
     <SafeAreaProvider>
-      <SafeAreaView>
+      <SafeAreaView style={{ flex: 1, backgroundColor: 'white' }}>
         <TodoScreen />
       </SafeAreaView>
     </SafeAreaProvider>

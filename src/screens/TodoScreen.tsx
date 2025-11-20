@@ -12,7 +12,7 @@ const TodoScreen = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
 
   const getAllTasks = async () => {
-    const response = await fetch('http://192.168.1.143:3005/task');
+    const response = await fetch('https://todo-application-backend-vnzs.onrender.com/task');
     const allTasks = await response.json();
     setTasks(allTasks);
   };
@@ -22,7 +22,7 @@ const TodoScreen = () => {
   }, []);
 
   const removeTask = async(taskId : string)=>{
-    const response = await fetch(`http://192.168.1.143:3005/task/${taskId}`,{
+    const response = await fetch(`https://todo-application-backend-vnzs.onrender.com/task/${taskId}`,{
       method: "DELETE", 
       headers: {'Content-Type': 'application/json'}
     })
