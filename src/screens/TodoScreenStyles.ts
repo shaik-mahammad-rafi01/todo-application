@@ -8,7 +8,7 @@ export const TodoScreenStyles = StyleSheet.create({
         paddingBottom: 50
     },
     itemsContainer: {
-        width: "90%",
+        width: "98%",
         padding: 10,
     },
     buttonContainer: {
