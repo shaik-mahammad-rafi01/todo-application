@@ -25,6 +25,9 @@ const TaskCard = ({ task , removeTask}: TaskCardProps) => {
         <Pressable style={TaskCardStyles.Removebutton} onPress={() => removeTask(task.id!)}>
           <Text>Remove</Text>
         </Pressable>
+          <Pressable style={TaskCardStyles.EditButton} onPress={() => removeTask(task.id!)}>
+          <Text>Edit</Text>
+        </Pressable>
       </View>
     </View>
   );

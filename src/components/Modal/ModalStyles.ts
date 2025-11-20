@@ -9,7 +9,8 @@ export const ModalStyles = StyleSheet.create({
         borderRadius: 10,
         gap: 10,
         width: '80%',
-        borderWidth: 1
+        borderWidth: 1,
+        backgroundColor:'#F7F9FC'
     },
     modalHeader: {
         fontSize: 20,
