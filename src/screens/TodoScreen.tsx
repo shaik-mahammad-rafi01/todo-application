@@ -10,9 +10,12 @@ import TaskCard from '../components/TaskCard/TaskCard';
 const TodoScreen = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [editTaskId, setEditTaskId] = useState<string | null>(null);
 
   const getAllTasks = async () => {
-    const response = await fetch('https://todo-application-backend-vnzs.onrender.com/task');
+    const response = await fetch(
+      'https://todo-application-backend-vnzs.onrender.com/task',
+    );
     const allTasks = await response.json();
     setTasks(allTasks);
   };
@@ -21,19 +24,44 @@ const TodoScreen = () => {
     getAllTasks();
   }, []);
 
-  const removeTask = async(taskId : string)=>{
-    const response = await fetch(`https://todo-application-backend-vnzs.onrender.com/task/${taskId}`,{
-      method: "DELETE", 
-      headers: {'Content-Type': 'application/json'}
-    })
+  const removeTask = async (taskId: string) => {
+    const response = await fetch(
+      `https://todo-application-backend-vnzs.onrender.com/task/${taskId}`,
+      {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+      },
+    );
 
-    if(response.ok){
-      setTasks((previousTasks)=> previousTasks.filter((task)=>task.id !== taskId));
+    if (response.ok) {
+      setTasks(previousTasks =>
+        previousTasks.filter(task => task.id !== taskId),
+      );
+    } else {
+      Alert.alert('Failed to delete task');
     }
-    else{
-      Alert.alert("Failed to delete task")
+  };
+  const editTask = async (taskId: string, data: Task) => {
+    const response = await fetch(
+      `https://todo-application-backend-vnzs.onrender.com/task/${taskId}`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      },
+    );
+
+    if (response.ok) {
+      const updatedTask = await response.json();
+      setTasks(previousTasks => previousTasks.map(task => (task.id === taskId ? updatedTask : task)));
+    } else {
+      Alert.alert('Failed to update task');
     }
-  }
+  };
+  const handleEditClick = (taskId: string) => {
+    setEditTaskId(taskId);
+    setIsModalOpen(true);
+  };
 
   return (
     <ScrollView>
@@ -54,17 +82,29 @@ const TodoScreen = () => {
               </Text>
             </View>
           ) : (
-            tasks.map(task => <TaskCard task={task} key={task.id} removeTask={removeTask}/>)
+            tasks.map(task => (
+              <TaskCard task={task} key={task.id} removeTask={removeTask} onEditTask={handleEditClick}/>
+            ))
           )}
         </View>
         <View style={TodoScreenStyles.buttonContainer}>
           <CustomButton title={'+'} onPress={() => setIsModalOpen(true)} />
         </View>
         {isModalOpen && (
-            <HandleModal
-              onClose={() => setIsModalOpen(false)}
-              onAddTask={task => setTasks(prev => [...prev, task])}
-            />
+          <HandleModal
+            onClose={() => {
+              setIsModalOpen(false);
+              setEditTaskId(null);
+            }}
+            onAddTask={task => {
+              if (editTaskId) {
+                editTask(editTaskId, task);
+              } else {
+                setTasks(prev => [...prev, task]);
+              }
+              setEditTaskId(null);
+            }}
+          />
         )}
       </View>
     </ScrollView>

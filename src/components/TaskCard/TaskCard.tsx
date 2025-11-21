@@ -6,8 +6,10 @@ import { Task } from '../../types/task';
 interface TaskCardProps {
   task:Task ;
   removeTask: (taskId: string, ) => void; 
+  onEditTask : (taskId : string) => void
 }
-const TaskCard = ({ task , removeTask}: TaskCardProps) => {
+const TaskCard = ({ task , removeTask ,onEditTask}: TaskCardProps) => {
+
   return (
     <View style={TaskCardStyles.cardContainer}>
       <View>
@@ -25,7 +27,7 @@ const TaskCard = ({ task , removeTask}: TaskCardProps) => {
         <Pressable style={TaskCardStyles.Removebutton} onPress={() => removeTask(task.id!)}>
           <Text>Remove</Text>
         </Pressable>
-          <Pressable style={TaskCardStyles.EditButton} onPress={() => removeTask(task.id!)}>
+          <Pressable style={TaskCardStyles.EditButton} onPress={() => onEditTask(task.id!)}>
           <Text>Edit</Text>
         </Pressable>
       </View>
